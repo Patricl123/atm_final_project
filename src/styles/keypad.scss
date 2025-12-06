@@ -1,0 +1,297 @@
+@use 'globals' as *;
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 12px;
+  position: relative;
+}
+
+.keypad__btn {
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  font-family: $font-display;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  
+  // Физическая глубина кнопки
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  
+  // Ripple effect container
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.25s ease, height 0.25s ease, opacity 0.3s ease;
+    opacity: 0;
+  }
+  
+  // Number buttons с улучшенной физической глубиной
+  &--number {
+    background: linear-gradient(145deg, #5a6268 0%, #4a5258 50%, #3a4248 100%);
+    color: #fff;
+    box-shadow: 
+      0 6px 12px rgba(0, 0, 0, 0.4),
+      0 2px 4px rgba(0, 0, 0, 0.3),
+      inset 0 2px 4px rgba(255, 255, 255, 0.15),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+      inset 0 0 1px rgba(255, 255, 255, 0.1);
+    
+    &:hover {
+      background: linear-gradient(145deg, #6a7278 0%, #5a6268 50%, #4a5258 100%);
+      transform: translateY(-2px);
+      box-shadow: 
+        0 8px 16px rgba(0, 0, 0, 0.45),
+        0 3px 6px rgba(0, 0, 0, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+      
+      &::before {
+        opacity: 1;
+      }
+    }
+    
+    &:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 
+        0 2px 6px rgba(0, 0, 0, 0.5),
+        inset 0 3px 6px rgba(0, 0, 0, 0.4),
+        inset 0 1px 2px rgba(0, 0, 0, 0.3);
+      background: linear-gradient(145deg, #4a5258 0%, #3a4248 50%, #2a3238 100%);
+      
+      &::after {
+        width: 120px;
+        height: 120px;
+        opacity: 0.3;
+      }
+      
+      &::before {
+        opacity: 0;
+      }
+    }
+  }
+  
+  // Cancel button (red) с подсветкой
+  &--cancel {
+    background: linear-gradient(145deg, #c0392b 0%, #a93226 50%, #922b21 100%);
+    color: #fff;
+    font-size: 0.7rem;
+    box-shadow: 
+      0 6px 12px rgba(0, 0, 0, 0.4),
+      0 2px 4px rgba(0, 0, 0, 0.3),
+      inset 0 2px 4px rgba(255, 255, 255, 0.15),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+      0 0 8px rgba(220, 53, 69, 0.3);
+    
+    &:hover {
+      background: linear-gradient(145deg, #d44637 0%, #c0392b 50%, #a93226 100%);
+      transform: translateY(-2px);
+      box-shadow: 
+        0 8px 16px rgba(0, 0, 0, 0.45),
+        0 3px 6px rgba(0, 0, 0, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+        0 0 12px rgba(220, 53, 69, 0.5);
+      
+      &::before {
+        opacity: 1;
+      }
+    }
+    
+    &:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 
+        0 2px 6px rgba(0, 0, 0, 0.5),
+        inset 0 3px 6px rgba(0, 0, 0, 0.4),
+        0 0 4px rgba(220, 53, 69, 0.2);
+      background: linear-gradient(145deg, #a93226 0%, #922b21 50%, #7b241c 100%);
+      
+      &::after {
+        width: 120px;
+        height: 120px;
+        opacity: 0.3;
+      }
+    }
+  }
+  
+  // Clear button (yellow/orange) с подсветкой
+  &--clear {
+    background: linear-gradient(145deg, #f39c12 0%, #d68910 50%, #b9770e 100%);
+    color: #fff;
+    font-size: 0.75rem;
+    box-shadow: 
+      0 6px 12px rgba(0, 0, 0, 0.4),
+      0 2px 4px rgba(0, 0, 0, 0.3),
+      inset 0 2px 4px rgba(255, 255, 255, 0.15),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+      0 0 8px rgba(255, 193, 7, 0.3);
+    
+    &:hover {
+      background: linear-gradient(145deg, #f5ab35 0%, #f39c12 50%, #d68910 100%);
+      transform: translateY(-2px);
+      box-shadow: 
+        0 8px 16px rgba(0, 0, 0, 0.45),
+        0 3px 6px rgba(0, 0, 0, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+        0 0 12px rgba(255, 193, 7, 0.5);
+      
+      &::before {
+        opacity: 1;
+      }
+    }
+    
+    &:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 
+        0 2px 6px rgba(0, 0, 0, 0.5),
+        inset 0 3px 6px rgba(0, 0, 0, 0.4),
+        0 0 4px rgba(255, 193, 7, 0.2);
+      background: linear-gradient(145deg, #d68910 0%, #b9770e 50%, #9c640c 100%);
+      
+      &::after {
+        width: 120px;
+        height: 120px;
+        opacity: 0.3;
+      }
+    }
+  }
+  
+  // Enter button (green) с подсветкой
+  &--enter {
+    background: linear-gradient(145deg, #27ae60 0%, #219a52 50%, #1e8449 100%);
+    color: #fff;
+    font-size: 0.75rem;
+    grid-row: span 2;
+    height: 106px;
+    box-shadow: 
+      0 6px 12px rgba(0, 0, 0, 0.4),
+      0 2px 4px rgba(0, 0, 0, 0.3),
+      inset 0 2px 4px rgba(255, 255, 255, 0.15),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+      0 0 8px rgba(40, 167, 69, 0.3);
+    
+    &:hover {
+      background: linear-gradient(145deg, #2ecc71 0%, #27ae60 50%, #219a52 100%);
+      transform: translateY(-2px);
+      box-shadow: 
+        0 8px 16px rgba(0, 0, 0, 0.45),
+        0 3px 6px rgba(0, 0, 0, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+        0 0 12px rgba(40, 167, 69, 0.5);
+      
+      &::before {
+        opacity: 1;
+      }
+    }
+    
+    &:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 
+        0 2px 6px rgba(0, 0, 0, 0.5),
+        inset 0 3px 6px rgba(0, 0, 0, 0.4),
+        0 0 4px rgba(40, 167, 69, 0.2);
+      background: linear-gradient(145deg, #219a52 0%, #1e8449 50%, #196f3d 100%);
+      
+      &::after {
+        width: 120px;
+        height: 120px;
+        opacity: 0.3;
+      }
+    }
+  }
+  
+  // Blank/spacer button
+  &--blank {
+    background: transparent;
+    cursor: default;
+    box-shadow: none;
+    
+    &:hover, &:active {
+      background: transparent;
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  
+  // Function buttons base (for legacy)
+  &--function {
+    font-size: 0.75rem;
+  }
+}
+
+// Press animation keyframes
+@keyframes button-press {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+// Side action buttons (for quick amounts)
+.keypad__side-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-left: 15px;
+}
+
+.keypad__quick-btn {
+  width: 80px;
+  height: 35px;
+  background: linear-gradient(145deg, #34495e 0%, #2c3e50 50%, #243342 100%);
+  border: none;
+  border-radius: $border-radius-sm;
+  color: $color-atm-green;
+  font-family: $font-primary;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 
+    0 3px 6px rgba(0, 0, 0, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.1);
+  transition: all 0.15s ease;
+  
+  &:hover {
+    background: linear-gradient(145deg, #3d566e 0%, #34495e 50%, #2c3e50 100%);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  
+  &:active {
+    transform: translateY(1px);
+    box-shadow: 
+      0 1px 3px rgba(0, 0, 0, 0.3),
+      inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+}

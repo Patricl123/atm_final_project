@@ -1,0 +1,86 @@
+// ===== VARIABLES =====
+$color-dark: #1a1a1a;
+$color-navy: #0a1628;
+$color-atm-green: #00ff41;
+$color-atm-green-dim: #00cc33;
+$color-atm-body: #2d3436;
+$color-atm-frame: #636e72;
+$color-atm-bezel: #4a4a4a;
+$color-screen-bg: #0d1117;
+$color-button: #4a5568;
+$color-button-hover: #5a6578;
+$color-card-slot: #1a1a1a;
+
+// Typography
+$font-primary: 'Courier New', Courier, monospace;
+$font-display: 'Segoe UI', system-ui, sans-serif;
+
+// Sizes
+$atm-width: 800px;
+$atm-height: 600px;
+$screen-width: 400px;
+$screen-height: 300px;
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+
+// ===== RESET =====
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: $font-display;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+}
+
+// ===== TYPOGRAPHY =====
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-weight: 600;
+}
+
+.mono {
+  font-family: $font-primary;
+}
+
+// ===== UTILITY CLASSES =====
+.text-green {
+  color: $color-atm-green;
+}
+
+.text-center {
+  text-align: center;
+}
+
+// ===== ANIMATIONS =====
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
